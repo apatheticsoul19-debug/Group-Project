@@ -118,4 +118,20 @@ new_data = pd.DataFrame({"Time": [time.time()], "Power": [total_w]})
 st.session_state.history = pd.concat([st.session_state.history, new_data]).tail(20)
 st.line_chart(st.session_state.history.set_index("Time"))
 
+import streamlit as st
+from PIL import Image
+import os
+
+# Get the path where this script is saved
+script_directory = os.path.dirname(__file__)
+image_path = os.path.join(script_directory, 'circuit_diagram(1).png')
+
+# Display the image in the sidebar
+if os.path.exists(image_path):
+    img = Image.open(image_path)
+    st.sidebar.image(img, caption="Virtual Hardware Model (Cirkit Design IDE)")
+else:
+    st.sidebar.error("Could not find 'circuit_diagram(1).png'. Check your project folder!")
+
+
 
